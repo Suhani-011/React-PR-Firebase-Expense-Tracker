@@ -9,8 +9,8 @@ import Categories from "./Pages/categories/Categories";
 import AddCategory from "./Pages/categories/AddCategory";
 import EditCategory from "./Pages/categories/EditCategory";
 //
-import Expense from "./Pages/expense/Expense";
-import AddExpense from "./Pages/expense/AddExpense";
+import Expense from "./Pages/exp/Expense";
+import AddExpense from "./Pages/exp/AddExpense";
 
 import Dashboard from "./Pages/layout/dashboard";
 import Layout from "./Pages/layout/layout";
