@@ -12,7 +12,7 @@ import EditCategory from "./Pages/categories/EditCategory";
 import Expense from "./Pages/exp/Expense";
 import AddExpense from "./Pages/exp/AddExpense";
 
-import Dashboard from "./Pages/layout/dashboard";
+import Dashboard from "./Pages/layout/Dashboard";
 import Layout from "./Pages/layout/layout";
 
 const App = () => {
