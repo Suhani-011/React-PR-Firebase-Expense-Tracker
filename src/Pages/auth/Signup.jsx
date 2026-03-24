@@ -15,26 +15,35 @@ const Signup = () => {
     password:""
   })
 
-  const handleChange = (e)=>{
-    setInput({
-      ...input,
-      [e.target.name]: e.target.value
+  const handleChange = (e) => {
+  setInput({
+    ...input,
+    [e.target.name]: e.target.value.trim()
+  });
+};
+
+  const handleSignup = (e) => {
+  e.preventDefault();
+
+  if (!input.email || !input.password) {
+    return toast.error("Please fill all fields");
+  }
+
+  dispatch(
+    signup({
+      email: input.email,
+      password: input.password,
     })
-  }
-
-  const handleSignup = (e)=>{
-    e.preventDefault()
-
-    dispatch(signup(input))
-      .unwrap()
-      .then(()=>{
-        toast.success("Signup successful!")
-        navigate("/")
-      })
-      .catch((error)=>{
-        toast.error(error)
-      })
-  }
+  )
+    .unwrap()
+    .then(() => {
+      toast.success("Signup successful! Please login ✅");
+      navigate("/login");
+    })
+    .catch((error) => {
+      toast.error(error);
+    });
+};
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-green-100 to-blue-100">

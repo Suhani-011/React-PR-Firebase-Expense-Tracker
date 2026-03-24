@@ -24,26 +24,36 @@ const Login = () => {
   }
 
   useEffect(() => {
-    if (user) navigate("/")
-  }, [user])
+  if (user) {
+    navigate("/app"); 
+  }
+}, [user, navigate]);
 
 
   const handleLogin = (e) => {
-    e.preventDefault()
+  e.preventDefault();
 
-    dispatch(login(input))
-      .unwrap()
-      .then(() => {
-        toast.success("Login successful!")
-      })
-      .catch((error) => {
-        if (error.includes("auth/invalid-credential")) {
-          toast.error("Incorrect email or password ❌")
-        } else {
-          toast.error(error)
-        }
-      })
+  if (!input.email || !input.password) {
+    return toast.error("Please fill all fields");
   }
+
+  dispatch(login(input))
+    .unwrap()
+    .then(() => {
+      toast.success("Login successful! ✅");
+    })
+    .catch((error) => {
+      if (
+        error.includes("auth/wrong-password") ||
+        error.includes("auth/user-not-found") ||
+        error.includes("auth/invalid-credential")
+      ) {
+        toast.error("Incorrect email or password ❌");
+      } else {
+        toast.error(error);
+      }
+    });
+};
 
   const handleGoogleLogin = async () => {
   try {

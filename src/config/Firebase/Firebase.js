@@ -1,23 +1,32 @@
-// Import the functions you need from the SDKs you need
+// Import the functions you need from the SDKs
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
-import { getAuth } from "firebase/auth";
+import { getAuth, GoogleAuthProvider } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
-import { GoogleAuthProvider } from "firebase/auth";
+
+// ✅ ENV CONFIG (VITE)
 const firebaseConfig = {
-  apiKey: "AIzaSyD5FrKYQENCsEAk4YEhXllpZGLBPUbGN-4",
-  authDomain: "final-project-react-6701a.firebaseapp.com",
-  projectId: "final-project-react-6701a",
-  storageBucket: "final-project-react-6701a.firebasestorage.app",
-  messagingSenderId: "644327526676",
-  appId: "1:644327526676:web:4ec117484cc707af607201",
-  measurementId: "G-31GF73FSCL"
+  apiKey: import.meta.env.VITE_API_KEY,
+  authDomain: import.meta.env.VITE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_APP_ID,
+  measurementId: import.meta.env.VITE_MEASUREMENT_ID,
 };
 
-// Initialize Firebase
+// ✅ Initialize Firebase
 export const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
-export const auth = getAuth(app);
-export const db = getFirestore(app);
-export const provider = new GoogleAuthProvider();
 
+// ✅ Analytics (only if browser)
+export const analytics =
+  typeof window !== "undefined" ? getAnalytics(app) : null;
+
+// ✅ Auth
+export const auth = getAuth(app);
+
+// ✅ Firestore
+export const db = getFirestore(app);
+
+// ✅ Google Provider
+export const provider = new GoogleAuthProvider();
